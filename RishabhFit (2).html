@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Rishabh FitLife</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;--bg4:#252525;--g:#22c55e;--g2:#16a34a;--r:#ef4444;--y:#f59e0b;--b:#3b82f6;--p:#a855f7;--t:#f5f5f5;--t2:#a1a1aa;--t3:#71717a}
+body{background:var(--bg);color:var(--t);font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;padding-bottom:80px}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(13,13,13,.97);border-top:1px solid #222;display:flex;z-index:999;padding-bottom:env(safe-area-inset-bottom)}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 2px 8px;background:none;border:none;color:var(--t3);font-size:10px;cursor:pointer;font-family:inherit;transition:color .2s}
+.nb.on{color:var(--g)}
+.nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sc{display:none;padding:16px}.sc.on{display:block}
+.ph{margin-bottom:20px}.ph h1{font-size:24px;font-weight:700;margin-bottom:4px}.ph p{font-size:13px;color:var(--t2)}
+.slbl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin:20px 0 10px}
+.card{background:var(--bg2);border-radius:14px;padding:16px;margin-bottom:12px;border:1px solid #1e1e1e}
+.card-g{border-left:3px solid var(--g)}.card-y{border-left:3px solid var(--y)}.card-r{border-left:3px solid var(--r)}.card-b{border-left:3px solid var(--b)}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sb{background:var(--bg3);border-radius:10px;padding:14px 12px}
+.sl{font-size:11px;color:var(--t3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.sv{font-size:22px;font-weight:700}.ss{font-size:11px;color:var(--t2);margin-top:2px}
+.gc{color:var(--g)}.rc{color:var(--r)}.yc{color:var(--y)}
+.pbt{background:#222;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}
+.pbf{height:100%;border-radius:4px}
+.trow{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #1e1e1e}
+.trow:last-child{border:none}
+.trow span:first-child{color:var(--t2)}.trow span:last-child{color:var(--t);font-weight:600}
+.step-card{background:linear-gradient(135deg,#052e16,#0a1628);border:1px solid #1a3a2a;border-radius:14px;padding:18px;margin-bottom:14px}
+.step-num{font-size:52px;font-weight:700;color:var(--g);line-height:1}
+.ib-card{background:linear-gradient(135deg,#0a0a1a,#160a2a);border:1px solid #2a1a5a;border-radius:14px;padding:18px;margin-bottom:14px}
+.ib-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ib-field label{font-size:11px;color:var(--t3);display:block;margin-bottom:5px;text-transform:uppercase}
+.ib-inp{width:100%;background:var(--bg3);border:1px solid #333;border-radius:6px;padding:10px 12px;font-size:14px;color:var(--t);font-family:inherit;outline:none}
+.ib-inp:focus{border-color:var(--p)}
+.ib-save{width:100%;background:var(--p);border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;margin-top:14px}
+.wr{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #1e1e1e}
+.wr:last-child{border:none}
+.wedit{background:#1e3a5f;border:none;border-radius:6px;padding:6px 13px;font-size:12px;color:var(--b);cursor:pointer;font-family:inherit}
+.ws{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:14px}
+.ws::-webkit-scrollbar{display:none}
+.dp{flex-shrink:0;text-align:center;background:var(--bg3);border-radius:10px;padding:10px 8px;cursor:pointer;border:1px solid transparent;min-width:46px;transition:all .15s}
+.dp.on{background:#052e16;border-color:var(--g)}
+.dp .dn{font-size:10px;color:var(--t3);text-transform:uppercase}
+.dp .dt{font-size:11px;font-weight:600;margin-top:3px}
+.dp.on .dn,.dp.on .dt{color:var(--g)}
+.gmap{display:flex;overflow-x:auto;padding:4px 0 14px;scrollbar-width:none;gap:0}
+.gmap::-webkit-scrollbar{display:none}
+.gstep{flex-shrink:0;background:var(--bg3);border-radius:10px;padding:10px 8px;min-width:86px;text-align:center;position:relative}
+.gstep+.gstep{margin-left:18px}
+.gstep:not(:last-child)::after{content:">";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--t3);font-size:12px;font-weight:700}
+.gt{font-size:10px;color:var(--g);font-weight:700}.gn{font-size:11px;font-weight:600;margin:3px 0 2px}.gd{font-size:10px;color:var(--t3);line-height:1.4}
+.eb{background:var(--bg2);border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid #1e1e1e}
+.ebh{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.ebt{font-size:14px;font-weight:600}.ebm{font-size:12px;color:var(--t2);margin-top:2px}
+.eba{color:var(--t3);font-size:18px;transition:transform .2s;flex-shrink:0;margin-left:8px}
+.eba.open{transform:rotate(180deg)}
+.ebb{display:none;padding:0 16px 16px}.ebb.open{display:block}
+.yt-btn{display:flex;align-items:center;gap:12px;background:#1a0a0a;border:2px solid #ef4444;border-radius:10px;padding:14px 16px;margin-bottom:14px;text-decoration:none;cursor:pointer}
+.yt-icon{background:#ef4444;width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex-shrink:0;font-weight:700}
+.yt-name{font-size:14px;font-weight:700;color:#ef4444}
+.yt-sub{font-size:11px;color:var(--t3);margin-top:3px}
+.posstrip{display:flex;align-items:center;overflow-x:auto;margin-bottom:14px;scrollbar-width:none;gap:0}
+.posstrip::-webkit-scrollbar{display:none}
+.posbox{flex-shrink:0;background:var(--bg3);border-radius:10px;padding:10px 8px;min-width:84px;text-align:center;border:1px solid #2a2a2a}
+.posbox .pi{font-size:20px;margin-bottom:3px}.posbox .pl{font-size:10px;color:var(--g);font-weight:700;text-transform:uppercase}.posbox .pd{font-size:10px;color:var(--t2);margin-top:2px;line-height:1.4}
+.posarr{color:var(--t3);font-size:15px;padding:0 4px;flex-shrink:0}
+.esr{display:flex;gap:10px;margin-bottom:12px}
+.esn{width:26px;height:26px;border-radius:50%;background:var(--g2);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.estt{font-size:14px;font-weight:600;margin-bottom:3px}.esd{font-size:13px;color:var(--t2);line-height:1.6}
+.estip{font-size:12px;color:var(--y);margin-top:5px;padding:6px 10px;background:#1c1400;border-radius:6px;border-left:2px solid var(--y);line-height:1.5}
+.essets{font-size:13px;font-weight:600;color:var(--g);margin-top:4px}
+.sett{background:#0a1628;border:1px solid #1e3a5f;border-radius:6px;padding:10px 12px;margin-top:10px}
+.seth{font-size:12px;font-weight:600;color:var(--b);margin-bottom:6px}
+.setr{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #1a2a40}
+.setr:last-child{border:none}
+.setr span:first-child{color:var(--t2)}.setr span:last-child{color:var(--t);font-weight:600}
+.fc{background:var(--bg2);border-radius:14px;overflow:hidden;margin-bottom:14px;border:1px solid #1e1e1e}
+.fmoji{background:linear-gradient(135deg,var(--bg3),var(--bg4));display:flex;align-items:center;justify-content:center;font-size:80px;padding:28px;gap:14px}
+.ftp{padding:14px}
+.ftm{font-size:11px;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.ftn{font-size:16px;font-weight:700;margin-bottom:8px}
+.fmac{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.fm{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600}
+.fmp{background:#052e16;color:#4ade80}.fmc{background:#451a03;color:#fbbf24}.fmf{background:#1e3a5f;color:#60a5fa}
+.fli{margin-bottom:10px}
+.fli li{list-style:none;padding:4px 0;border-bottom:1px solid #1e1e1e;font-size:13px;color:var(--t2)}
+.fli li:last-child{border:none}
+.fli li::before{content:"-> ";color:var(--g);font-weight:700}
+.fhow{font-size:13px;color:var(--t2);line-height:1.9;margin-top:8px}
+.fhow b{color:var(--t)}
+.fyt{display:flex;align-items:center;gap:10px;background:#1a0a0a;border:1px solid #3f1111;border-radius:6px;padding:10px 12px;margin-top:10px;text-decoration:none}
+.fyt-icon{background:#ef4444;width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;flex-shrink:0}
+.fyt-txt{font-size:13px;font-weight:600;color:#ef4444}.fyt-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.gi{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1e1e1e}
+.gi:last-child{border:none}
+.gic{font-size:26px;width:36px;text-align:center;flex-shrink:0}
+.gin{font-size:14px;font-weight:600}.giu{font-size:12px;color:var(--t2);margin-top:1px}.gip{font-size:13px;font-weight:700;color:var(--g);white-space:nowrap}
+.tll{position:relative;padding-left:28px}
+.tll::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--g),#1e3a5f)}
+.tli{position:relative;margin-bottom:16px}
+.tld{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--g);border:2px solid var(--bg)}
+.tlt{font-size:11px;color:var(--g);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.tln{font-size:14px;font-weight:600;margin:2px 0}.tldesc{font-size:13px;color:var(--t2);line-height:1.6}
+.cli{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1e1e1e;cursor:pointer}
+.cli:last-child{border:none}
+.clc{width:24px;height:24px;border-radius:50%;border:2px solid #333;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s}
+.clc.done{background:var(--g);border-color:var(--g)}
+.clt{font-size:14px}.clt.done{color:var(--t3);text-decoration:line-through}
+.cc{display:flex;flex-direction:column;height:calc(100vh - 210px);min-height:320px}
+.cms{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0 8px}
+.cms::-webkit-scrollbar{display:none}
+.mai,.mme{max-width:88%;padding:12px 14px;font-size:14px;line-height:1.65;border-radius:16px}
+.mai{background:var(--bg3);color:var(--t);border-radius:4px 16px 16px 16px;align-self:flex-start}
+.mme{background:#052e16;color:#86efac;border-radius:16px 16px 4px 16px;align-self:flex-end}
+.cft{padding-top:10px;display:flex;gap:8px;align-items:center}
+.ciw{flex:1;background:var(--bg3);border-radius:24px;border:1px solid #333;display:flex;align-items:center;padding:4px 4px 4px 14px}
+.ci{flex:1;background:none;border:none;color:var(--t);font-size:14px;outline:none;font-family:inherit;padding:4px 0}
+.ci::placeholder{color:var(--t3)}
+.csb{width:40px;height:40px;border-radius:50%;background:var(--g);border:none;color:#000;font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;background:var(--bg3);border:1px solid #333;border-radius:20px;padding:6px 12px;font-size:12px;color:var(--t2);cursor:pointer;white-space:nowrap}
+.typ{display:flex;gap:4px;align-items:center;padding:4px 0}
+.dt{width:7px;height:7px;border-radius:50%;background:var(--t3);animation:bop .8s infinite}
+.dt:nth-child(2){animation-delay:.15s}.dt:nth-child(3){animation-delay:.3s}
+@keyframes bop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:2000;align-items:flex-end}
+.modal.open{display:flex}
+.mi{background:var(--bg2);border-radius:14px 14px 0 0;padding:20px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));width:100%;max-height:88vh;overflow-y:auto}
+.mh2{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mh2 h2{font-size:18px;font-weight:700}
+.mclose{background:var(--bg3);border:none;border-radius:50%;width:32px;height:32px;color:var(--t);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.inp{width:100%;background:var(--bg3);border:1px solid #333;border-radius:10px;padding:12px 14px;font-size:15px;color:var(--t);font-family:inherit;outline:none;margin-bottom:10px}
+.inp:focus{border-color:var(--g)}
+.btng{width:100%;background:var(--g);border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;color:#000;cursor:pointer;font-family:inherit}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:20px;margin:2px}
+.tgg{background:#14532d;color:#4ade80}.tgy{background:#451a03;color:#fbbf24}.tgb{background:#1e3a5f;color:#60a5fa}
+.bars-row{display:flex;gap:24px;align-items:flex-end;height:100px;padding:0 4px}
+.bgrp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.brs{display:flex;gap:4px;align-items:flex-end}
+.br{width:16px;border-radius:3px 3px 0 0}
+.brlbl{font-size:10px;color:var(--t3);white-space:nowrap}
+.leg{display:flex;gap:12px;margin-top:8px;flex-wrap:wrap}
+.legi{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--t2)}
+.legd{width:10px;height:10px;border-radius:2px}
+</style>
+</head>
+<body>
+<nav class="bnav">
+  <button class="nb on" id="nb-home" onclick="goTo('home')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Home</button>
+  <button class="nb" id="nb-workout" onclick="goTo('workout')"><svg viewBox="0 0 24 24"><path d="M6 4v16M18 4v16M2 9h4M18 9h4M2 15h4M18 15h4"/></svg>Workout</button>
+  <button class="nb" id="nb-diet" onclick="goTo('diet')"><svg viewBox="0 0 24 24"><path d="M3 2l1.5 18.5L12 22l7.5-1.5L21 2"/><path d="M9 2c0 4-3 6-3 10s3 6 3 10M15 2c0 4 3 6 3 10s-3 6-3 10"/></svg>Diet</button>
+  <button class="nb" id="nb-life" onclick="goTo('life')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>Lifestyle</button>
+  <button class="nb" id="nb-coach" onclick="goTo('coach')"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Coach</button>
+</nav>
+
+<div id="sc-home" class="sc on">
+  <div class="ph"><h1>Hey Rishabh &#x1F4AA;</h1><p>30 April 2026 — Latest InBody loaded</p></div>
+  <div class="step-card">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+      <div><div class="step-num" id="scount">0</div><div style="font-size:12px;color:var(--t2);margin-top:2px">Steps aaj</div><div style="font-size:11px;color:var(--t3);margin-top:2px" id="skcal">~0 kcal</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div style="font-size:11px;color:var(--g)" id="sstatus">Starting...</div>
+        <button id="ios-btn" onclick="iosTap()" style="display:none;background:var(--g);border:none;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;color:#000;cursor:pointer;font-family:inherit">Tap to start</button>
+        <button onclick="openModal('smodal')" style="background:var(--bg4);border:1px solid #333;border-radius:6px;padding:7px 13px;font-size:12px;color:var(--t2);cursor:pointer;font-family:inherit">+ Manual steps</button>
+      </div>
+    </div>
+    <div class="pbt"><div class="pbf" id="spbar" style="width:0%;background:var(--g)"></div></div>
+    <div style="font-size:11px;color:var(--t3);margin-top:4px" id="sgoal">Goal: 10,000 steps (0%)</div>
+  </div>
+  <div class="ib-card">
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px">&#x1F4CB; InBody update karo</div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:4px">Latest report se values daalo — sab automatically update ho jaayega.</div>
+    <div class="ib-grid">
+      <div class="ib-field"><label>Weight (kg)</label><input type="number" id="f-wt" placeholder="81.6" step="0.1" class="ib-inp"></div>
+      <div class="ib-field"><label>SMM Muscle (kg)</label><input type="number" id="f-smm" placeholder="30.6" step="0.1" class="ib-inp"></div>
+      <div class="ib-field"><label>Body Fat %</label><input type="number" id="f-bf" placeholder="32.5" step="0.1" class="ib-inp"></div>
+      <div class="ib-field"><label>Fat Mass (kg)</label><input type="number" id="f-bfm" placeholder="26.5" step="0.1" class="ib-inp"></div>
+      <div class="ib-field"><label>Visceral Fat Level</label><input type="number" id="f-vf" placeholder="12" class="ib-inp"></div>
+      <div class="ib-field"><label>InBody Score</label><input type="number" id="f-sc" placeholder="59" class="ib-inp"></div>
+    </div>
+    <div class="ib-field" style="margin-top:10px"><label>Test Date</label><input type="date" id="f-dt" class="ib-inp" style="width:100%"></div>
+    <button class="ib-save" onclick="saveInBody()">Save &amp; Update Dashboard</button>
+  </div>
+  <div class="slbl">Your stats</div>
+  <div class="card">
+    <div class="wr"><div><div style="font-size:14px;font-weight:600">Current weight</div><div style="font-size:13px;color:var(--t2)" id="hw-val">81.6 kg</div></div><button class="wedit" onclick="openModal('wmodal')">Update</button></div>
+    <div class="wr"><div><div style="font-size:14px;font-weight:600">BMI</div><div style="font-size:13px;color:var(--y)" id="hbmi-val">25.5 - Slightly over</div></div></div>
+    <div class="wr"><div><div style="font-size:14px;font-weight:600">Target weight</div><div style="font-size:13px;color:var(--g)">70.5 kg — 11.1 kg to go</div></div></div>
+    <div class="wr"><div><div style="font-size:14px;font-weight:600">Daily calories</div><div style="font-size:13px;color:var(--t2)" id="hcal-val">2200 kcal</div></div></div>
+    <div class="wr" style="border:none"><div><div style="font-size:14px;font-weight:600">InBody score</div><div style="font-size:13px;color:var(--t2)" id="hibody-val">59/100 — 30 Apr 2026</div></div></div>
+  </div>
+  <div class="sg">
+    <div class="sb"><div class="sl">Muscle SMM</div><div class="sv yc" id="hsmm">30.6 kg</div><div class="ss">Nov mein 33.2 tha &#x26A0;</div></div>
+    <div class="sb"><div class="sl">Body fat %</div><div class="sv rc" id="hbf">32.5%</div><div class="ss">Target: under 20%</div></div>
+    <div class="sb"><div class="sl">Visceral fat</div><div class="sv rc" id="hvf">Level 12</div><div class="ss">High — priority 1</div></div>
+    <div class="sb"><div class="sl">Protein/day</div><div class="sv" id="hpro">139g</div><div class="ss">1.7g per kg</div></div>
+  </div>
+  <div class="card card-r" style="background:#1a0000">
+    <div style="font-size:14px;font-weight:700;color:var(--r);margin-bottom:8px">&#x26A0; Muscle loss alert</div>
+    <div style="font-size:13px;color:var(--t2);line-height:1.7">Nov 2024 mein muscle <b style="color:var(--t)">33.2 kg</b> thi. Ab <b style="color:var(--r)">30.6 kg</b> — <b style="color:var(--r)">2.6 kg muscle chali gayi</b>. Fat sirf 1 kg gaya. <b style="color:var(--y)">Protein 140g daily fix karo sabse pehle.</b></div>
+  </div>
+  <div class="slbl">Fat loss progress</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span>Fat lost (start 26.5 kg)</span><span class="yc" id="fat-prog">~0 kg</span></div>
+    <div class="pbt"><div class="pbf" id="fat-pbar" style="width:0%;background:var(--y)"></div></div>
+    <div style="font-size:11px;color:var(--t3);margin-top:4px">Target: 10.6 kg fat — 15.9 kg to lose</div>
+  </div>
+  <div class="slbl">InBody history — 3 tests</div>
+  <div class="card">
+    <div style="overflow-x:auto;padding:4px 0 8px">
+      <div class="bars-row">
+        <div class="bgrp"><div class="brs"><div class="br" style="height:65px;background:var(--b)"></div><div class="br" style="height:46px;background:var(--g)"></div><div class="br" style="height:38px;background:var(--r)"></div></div><div class="brlbl">Nov 2024</div></div>
+        <div class="bgrp"><div class="brs"><div class="br" style="height:56px;background:var(--b)"></div><div class="br" style="height:36px;background:var(--g)"></div><div class="br" style="height:32px;background:var(--r)"></div></div><div class="brlbl">Jan 2025</div></div>
+        <div class="bgrp"><div class="brs"><div class="br" style="height:54px;background:var(--b)"></div><div class="br" style="height:38px;background:var(--g)"></div><div class="br" style="height:34px;background:var(--r)"></div></div><div class="brlbl">Apr 2026</div></div>
+      </div>
+      <div class="leg"><div class="legi"><div class="legd" style="background:var(--b)"></div>Weight</div><div class="legi"><div class="legd" style="background:var(--g)"></div>SMM</div><div class="legi"><div class="legd" style="background:var(--r)"></div>Fat%</div></div>
+    </div>
+    <div class="trow"><span>Weight</span><span>86.3 &rarr; 82.2 &rarr; 81.6 kg</span></div>
+    <div class="trow"><span>Muscle SMM</span><span style="color:var(--r)">33.2 &rarr; 30.0 &rarr; 30.6 kg &#x2193;</span></div>
+    <div class="trow" style="border:none"><span>Body fat %</span><span>34.5 &rarr; 31.9 &rarr; 32.5%</span></div>
+  </div>
+  <div class="slbl">Strength predictions from InBody</div>
+  <div class="card">
+    <div class="trow"><span>Bench press 1RM</span><span id="s-bench">40–49 kg</span></div>
+    <div class="trow"><span>Lat pulldown</span><span id="s-lat">34–43 kg</span></div>
+    <div class="trow"><span>Curl each hand</span><span id="s-curl">9–11 kg</span></div>
+    <div class="trow"><span>Leg press</span><span id="s-leg">70–92 kg</span></div>
+    <div class="trow" style="border:none"><span>Pull-ups</span><span id="s-pull">1–3 reps</span></div>
+  </div>
+</div>
+
+<div id="sc-workout" class="sc">
+  <div class="ph"><h1>Workout Plan</h1><p>Step-by-step with YouTube form videos</p></div>
+  <div class="ws" id="dstrip"></div>
+  <div id="dname" style="font-size:17px;font-weight:700;margin-bottom:6px"></div>
+  <div class="slbl">Gym order — pehle kahan jaana hai</div>
+  <div class="gmap" id="gmap"></div>
+  <div id="wcontent"></div>
+</div>
+
+<div id="sc-diet" class="sc">
+  <div class="ph"><h1>Jain Diet Plan</h1><p>No onion. No garlic. No root veg. Sasta + easy.</p></div>
+  <div class="card card-g"><div style="font-size:14px;font-weight:600;margin-bottom:8px">Daily targets</div><div><span class="tag tgg">2200 kcal</span><span class="tag tgg">Protein 140g</span><span class="tag tgy">Carbs 220g</span><span class="tag tgb">Fat 60g</span></div><div style="font-size:12px;color:var(--r);margin-top:8px;font-weight:600">&#x26A0; Protein 140g — muscle loss rokne ke liye zaroori</div></div>
+  <div class="slbl">Kya kharidna hai</div>
+  <div class="card">
+    <div class="gi"><div class="gic">&#x1F7E2;</div><div style="flex:1"><div class="gin">Moong dal</div><div class="giu">Dal, chilla, sprouts — best protein</div></div><div class="gip">Rs.80/kg</div></div>
+    <div class="gi"><div class="gic">&#x1F9C0;</div><div style="flex:1"><div class="gin">Paneer — fresh local dairy</div><div class="giu">18g protein per 100g</div></div><div class="gip">Rs.60/100g</div></div>
+    <div class="gi"><div class="gic">&#x1F95B;</div><div style="flex:1"><div class="gin">Dahi / Curd</div><div class="giu">2 cups daily. Probiotics help fat loss.</div></div><div class="gip">Rs.30/500g</div></div>
+    <div class="gi"><div class="gic">&#x1F7E2;</div><div style="flex:1"><div class="gin">Rajma / Chhole</div><div class="giu">Best dinner protein. Sunday batch cook.</div></div><div class="gip">Rs.100/kg</div></div>
+    <div class="gi"><div class="gic">&#x1F95C;</div><div style="flex:1"><div class="gin">Peanuts boiled</div><div class="giu">26g protein per 100g. Sabse sasta.</div></div><div class="gip">Rs.60/kg</div></div>
+    <div class="gi"><div class="gic">&#x1F33E;</div><div style="flex:1"><div class="gin">Oats plain</div><div class="giu">Milk + banana — quick breakfast.</div></div><div class="gip">Rs.120/kg</div></div>
+    <div class="gi"><div class="gic">&#x1F95C;</div><div style="flex:1"><div class="gin">Badam (almonds)</div><div class="giu">8 raat ko bhigo = best pre-workout.</div></div><div class="gip">Rs.700/kg</div></div>
+    <div class="gi"><div class="gic">&#x1F34C;</div><div style="flex:1"><div class="gin">Kele</div><div class="giu">1 kela = 27g carbs. Pre-workout energy.</div></div><div class="gip">Rs.3/piece</div></div>
+  </div>
+  <div class="slbl">Poora din ka khana + beginner cooking</div>
+  <div class="fc"><div class="fmoji">&#x1F95C;&#x1F34C;</div><div class="ftp"><div class="ftm">6:30am — Pre-workout (zero cooking)</div><div class="ftn">Soaked badam + kela</div><div class="fmac"><span class="fm fmp">P 5g</span><span class="fm fmc">C 32g</span><span class="fm fmf">F 8g</span></div><ul class="fli"><li>8 badam raat ko paani mein bhigo ke rakh do</li><li>1 medium kela</li><li>Uthte hi 1 bada glass paani piyo</li></ul><div class="fhow"><b>Raat ko:</b> 8 badam bowl mein, paani bharo, dhak ke rakh do.<br><b>Subah:</b> Chilka 2 sec mein nikalta hai. Khao kele ke saath. 1 minute, zero cooking.</div><a class="fyt" href="https://www.youtube.com/results?search_query=soaked+badam+benefits+morning+empty+stomach+hindi" target="_blank"><div class="fyt-icon">&#9654;</div><div><div class="fyt-txt">Soaked badam benefits — YouTube</div><div class="fyt-sub">Top video dekho</div></div></a></div></div>
+  <div class="fc"><div class="fmoji">&#x1F95E;</div><div class="ftp"><div class="ftm">8:30am — Breakfast (15 min cook)</div><div class="ftn">Moong dal chilla + dahi</div><div class="fmac"><span class="fm fmp">P 28g</span><span class="fm fmc">C 42g</span><span class="fm fmf">F 10g</span></div><ul class="fli"><li>Half cup moong dal raat ko ya 4 ghante pehle bhigo do</li><li>Salt, jeera, haldi — NO onion, NO garlic</li><li>1 tsp oil, non-stick tawa</li><li>1 cup dahi side pe</li></ul><div class="fhow"><b>Step 1:</b> Soaked dal + thoda paani = mixer mein smooth batter (30 sec)<br><b>Step 2:</b> Salt + jeera + haldi add karo<br><b>Step 3:</b> Tawa medium flame pe garam karo<br><b>Step 4:</b> 2 tbsp batter daalo, circle mein failao<br><b>Step 5:</b> 2 min pakao (edges uthein = ready), palto, 1 min. Done.</div><a class="fyt" href="https://www.youtube.com/results?search_query=moong+dal+chilla+jain+without+onion+garlic+protein" target="_blank"><div class="fyt-icon">&#9654;</div><div><div class="fyt-txt">Moong dal chilla Jain recipe — YouTube</div><div class="fyt-sub">Top video dekho</div></div></a></div></div>
+  <div class="fc"><div class="fmoji">&#x1F35B;</div><div class="ftp"><div class="ftm">1:00pm — Lunch</div><div class="ftn">Dal + 2 roti + sabzi + dahi</div><div class="fmac"><span class="fm fmp">P 32g</span><span class="fm fmc">C 65g</span><span class="fm fmf">F 14g</span></div><ul class="fli"><li>2 multigrain rotis</li><li>1 bowl toor dal ya moong dal</li><li>1 Jain-safe sabzi — lauki, tinda, capsicum</li><li>1 cup dahi — har din zaroori</li></ul><div class="fhow"><b>Fastest dal — pressure cooker:</b><br><b>1.</b> Half cup toor dal + 1.5 cup paani + salt + haldi<br><b>2.</b> 2 seeti high, 10 min low flame<br><b>3.</b> Kholna, jeera tadka</div><a class="fyt" href="https://www.youtube.com/results?search_query=simple+toor+dal+recipe+beginners+no+onion+hindi" target="_blank"><div class="fyt-icon">&#9654;</div><div><div class="fyt-txt">Simple toor dal beginners — YouTube</div><div class="fyt-sub">Top video dekho</div></div></a></div></div>
+  <div class="fc"><div class="fmoji">&#x1F331;</div><div class="ftp"><div class="ftm">4:00pm — Pre-gym snack (zero cooking)</div><div class="ftn">Moong sprouts ya paneer cubes</div><div class="fmac"><span class="fm fmp">P 18g</span><span class="fm fmc">C 18g</span><span class="fm fmf">F 4g</span></div><ul class="fli"><li>Option A: 1 cup sprouted moong + lemon + jeera</li><li>Option B: 80g raw paneer + kali mirch + lemon</li><li>Exactly 45 min pehle gym se khao</li></ul><div class="fhow"><b>Moong sprout — 2 din, zero cooking:</b><br><b>Raat 1:</b> Half cup moong paani mein bhigo do<br><b>Din 1:</b> Drain, geele kapde mein baandho, warm spot<br><b>Din 2:</b> Tails dikhein = ready. Sunday bada batch banao.</div><a class="fyt" href="https://www.youtube.com/results?search_query=moong+sprouts+ghar+pe+kaise+banaye+easy+hindi" target="_blank"><div class="fyt-icon">&#9654;</div><div><div class="fyt-txt">Moong sprouts ghar pe — YouTube</div><div class="fyt-sub">Top video dekho</div></div></a></div></div>
+  <div class="fc"><div class="fmoji">&#x1F7E2;</div><div class="ftp"><div class="ftm">8:00pm — Dinner post-gym (20 min)</div><div class="ftn">Rajma curry + 2 roti — Jain style</div><div class="fmac"><span class="fm fmp">P 38g</span><span class="fm fmc">C 55g</span><span class="fm fmf">F 10g</span></div><ul class="fli"><li>1 bowl rajma — bina onion, bina garlic, bina aloo</li><li>2 rotis</li><li>Kheera + tamatar salad — zero cooking</li></ul><div class="fhow"><b>Sunday batch cook — 4 din chalega:</b><br><b>1.</b> 1 cup rajma raat ko bhigo do<br><b>2.</b> Cooker: rajma + 3 cup paani + salt + haldi + jeera<br><b>3.</b> 3 seeti high, 15 min low<br><b>4.</b> Tamatar puree + dhania + lemon = done</div><a class="fyt" href="https://www.youtube.com/results?search_query=jain+rajma+recipe+without+onion+garlic+hindi" target="_blank"><div class="fyt-icon">&#9654;</div><div><div class="fyt-txt">Jain rajma bina onion garlic — YouTube</div><div class="fyt-sub">Top video dekho</div></div></a></div></div>
+  <div class="fc"><div class="fmoji">&#x1F95B;</div><div class="ftp"><div class="ftm">10:00pm — Night recovery</div><div class="ftn">Haldi doodh</div><div class="fmac"><span class="fm fmp">P 8g</span><span class="fm fmc">C 12g</span><span class="fm fmf">F 5g</span></div><ul class="fli"><li>1 glass warm full-fat doodh</li><li>Quarter tsp haldi</li><li>Pinch kali mirch</li></ul><div class="fhow"><b>Kaise banao:</b> Doodh 2 min garam karo, haldi + kali mirch daalo, piyo. Muscle inflammation kam hoti hai.</div></div></div>
+</div>
+
+<div id="sc-life" class="sc">
+  <div class="ph"><h1>Daily Lifestyle</h1><p>Complete schedule — gym aur cardio days</p></div>
+  <div class="card card-y"><div style="font-size:14px;font-weight:600;margin-bottom:6px">Triple-burn formula</div><p style="font-size:13px;color:var(--t2);line-height:1.6">Morning cycle + evening gym + post-gym walk = teen baar fat burn hoti hai roz.</p></div>
+  <div class="slbl">Gym days — Mon Tue Thu Fri</div>
+  <div class="card"><div class="tll">
+    <div class="tli"><div class="tld"></div><div class="tlt">5:45am</div><div class="tln">Uthna + 1 glass paani turant</div><div class="tldesc">Metabolism start karta hai. Cortisol flush.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">6:00am</div><div class="tln">Cycle — 20 min fasted Zone 2</div><div class="tldesc">Itni pace ki baat kar sako. Fasted = first minute se fat burn. Visceral fat level 12 yahan sabse tezi ghatta hai.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">6:30am</div><div class="tln">Pre-workout meal</div><div class="tldesc">8 soaked badam + 1 kela. Zero cooking.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">9am — 5pm</div><div class="tln">Office</div><div class="tldesc">Har ghante 1 glass paani. 3L daily target.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">1:00pm</div><div class="tln">Lunch</div><div class="tldesc">Dal + roti + sabzi + dahi. Dahi kabhi skip mat karo.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">4:00pm</div><div class="tln">Pre-gym snack</div><div class="tldesc">Sprouts ya paneer. Exactly 45 min pehle gym se.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">5:30pm</div><div class="tln">Gym — exactly 55 min</div><div class="tldesc">Warmup 10 + workout 35 + abs 10. 60 min ke baad cortisol muscle tod deta hai.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">7:00pm</div><div class="tln">10-15 min walk</div><div class="tldesc">Post-gym walk fat oxidation 2 ghante aur chalata hai.</div></div>
+    <div class="tli"><div class="tld"></div><div class="tlt">8:00pm</div><div class="tln">Dinner</div><div class="tldesc">Rajma ya paneer + 2 rotis.</div></div>
+    <div class="tli" style="margin-bottom:0"><div class="tld"></div><div class="tlt">10:30pm</div><div class="tln">Neend — 7.5 ghante minimum</div><div class="tldesc">Growth hormone 11pm-2am. Late sona = 40% kam muscle growth.</div></div>
+  </div></div>
+  <div class="slbl">Cardio days — Wed aur Sat</div>
+  <div class="card"><div class="tll">
+    <div class="tli"><div class="tld" style="background:var(--b)"></div><div class="tlt">6:00am</div><div class="tln">Cycle — 40 min fasted Zone 2</div><div class="tldesc">Main thigh + visceral fat destroyer. Zone 2 pace. Pehle kuch mat khao.</div></div>
+    <div class="tli"><div class="tld" style="background:var(--b)"></div><div class="tlt">6:45am</div><div class="tln">Abs circuit ghar pe</div><div class="tldesc">Crunches 3x25, leg raises 3x15, plank 3x45 sec, bicycle crunches 3x20.</div></div>
+    <div class="tli" style="margin-bottom:0"><div class="tld" style="background:var(--b)"></div><div class="tlt">6:30pm</div><div class="tln">30 min brisk walk</div><div class="tldesc">Har 5 min pe 10 slow neck circles. Neck fat water retention kam hoti hai.</div></div>
+  </div></div>
+  <div class="slbl">Neck fat strategy</div>
+  <div class="card card-b"><p style="font-size:13px;color:var(--t2);line-height:1.9"><b style="color:var(--t)">1. Overall fat loss</b> — neck proportionally ghatti hai.<br><b style="color:var(--t)">2. Sodium kam karo</b> — less papad, achar, namkeen.<br><b style="color:var(--t)">3. 3L paani daily</b> — retention flush karta hai.<br><b style="color:var(--t)">4. Daily neck rolls</b> — 10 slow circles each direction.</p></div>
+  <div class="slbl">Daily checklist</div>
+  <div class="card" id="checklist"></div>
+</div>
+
+<div id="sc-coach" class="sc">
+  <div class="ph"><h1>AI Coach</h1><p>Hinglish mein poocho — InBody data loaded</p></div>
+  <div class="chips">
+    <span class="chip" onclick="qa(this)">Muscle loss kyun ho rahi hai?</span>
+    <span class="chip" onclick="qa(this)">Veiny arms ke liye kya karna hai?</span>
+    <span class="chip" onclick="qa(this)">Meri pushup form fix karo</span>
+    <span class="chip" onclick="qa(this)">Thigh fat kaise reduce hogi?</span>
+    <span class="chip" onclick="qa(this)">Pull-up zero se sikhao</span>
+    <span class="chip" onclick="qa(this)">Sasta Jain protein 140g ke liye</span>
+  </div>
+  <div class="cc">
+    <div class="cms" id="cms">
+      <div class="mai">Hey Rishabh bhai! &#x1F4AA;<br><br>InBody loaded — 81.6 kg, 32.5% fat, SMM 30.6 kg, visceral fat level 12, score 59.<br><br>Main concern: Nov 2024 mein muscle 33.2 kg thi, ab 30.6 kg — 2.6 kg muscle loss. Protein fix karna sabse pehla kaam hai.<br><br>Kuch bhi poocho! &#x1F447;</div>
+    </div>
+    <div class="cft">
+      <div class="ciw"><input class="ci" id="ci" placeholder="Kuch bhi poocho Hinglish mein..." onkeydown="if(event.key==='Enter'){sendMsg()}"></div>
+      <button class="csb" onclick="sendMsg()">&#8593;</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="wmodal">
+  <div class="mi"><div class="mh2"><h2>Weight update karo</h2><button class="mclose" onclick="closeModal('wmodal')">&#10005;</button></div>
+  <input class="inp" id="w-inp" type="number" placeholder="e.g. 81.0" step="0.1">
+  <button class="btng" onclick="saveWeight()">Save &amp; Update</button></div>
+</div>
+<div class="modal" id="smodal">
+  <div class="mi"><div class="mh2"><h2>Manual steps add karo</h2><button class="mclose" onclick="closeModal('smodal')">&#10005;</button></div>
+  <p style="font-size:13px;color:var(--t2);margin-bottom:12px">Google Fit se steps dekh ke yahan daalo.</p>
+  <input class="inp" id="step-inp" type="number" placeholder="e.g. 4500">
+  <button class="btng" onclick="addManualSteps()">Add Steps</button></div>
+</div>
+
+<script>
+var GKEY = "AIzaSyANqoPQDoioyhRMZIlniaImaXdUaXNqV4E";
+
+// NAV
+function goTo(id) {
+  var t = ['home','workout','diet','life','coach'];
+  for (var i=0;i<t.length;i++) { document.getElementById('sc-'+t[i]).classList.remove('on'); document.getElementById('nb-'+t[i]).classList.remove('on'); }
+  document.getElementById('sc-'+id).classList.add('on');
+  document.getElementById('nb-'+id).classList.add('on');
+  window.scrollTo(0,0);
+}
+
+// STEPS
+var steps=0, lastMag=0, lastStepTime=0;
+function motionHandler(e) {
+  var a=e.accelerationIncludingGravity; if(!a||a.x===null) return;
+  var mag=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z), now=Date.now();
+  if(mag>14&&lastMag<=14&&(now-lastStepTime)>280){steps++;lastStepTime=now;updateStepUI();}
+  lastMag=mag;
+}
+function updateStepUI() {
+  document.getElementById('scount').textContent=steps.toLocaleString();
+  document.getElementById('skcal').textContent='~'+Math.round(steps*0.04)+' kcal';
+  var pct=Math.min(100,Math.round(steps/10000*100));
+  document.getElementById('spbar').style.width=pct+'%';
+  document.getElementById('sgoal').textContent='Goal: 10,000 steps ('+pct+'% done)';
+}
+function iosTap() {
+  DeviceMotionEvent.requestPermission().then(function(p){
+    if(p==='granted'){window.addEventListener('devicemotion',motionHandler);document.getElementById('ios-btn').style.display='none';document.getElementById('sstatus').textContent='Steps counting active';}
+  });
+}
+function initSteps() {
+  if(typeof DeviceMotionEvent==='undefined'){document.getElementById('sstatus').textContent='Motion unavailable — manual add karo';return;}
+  if(typeof DeviceMotionEvent.requestPermission==='function'){document.getElementById('ios-btn').style.display='block';document.getElementById('sstatus').textContent='iOS — tap to enable';}
+  else{window.addEventListener('devicemotion',motionHandler);document.getElementById('sstatus').textContent='Auto step counting active';}
+}
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function addManualSteps(){var n=parseInt(document.getElementById('step-inp').value);if(!n||n<1){alert('Valid number daalo');return;}steps+=n;updateStepUI();closeModal('smodal');document.getElementById('step-inp').value='';}
+
+// INBODY
+function saveInBody() {
+  var d={};
+  var wt=parseFloat(document.getElementById('f-wt').value); if(wt) d.wt=wt;
+  var smm=parseFloat(document.getElementById('f-smm').value); if(smm) d.smm=smm;
+  var bf=parseFloat(document.getElementById('f-bf').value); if(bf) d.bf=bf;
+  var bfm=parseFloat(document.getElementById('f-bfm').value); if(bfm) d.bfm=bfm;
+  var vf=parseInt(document.getElementById('f-vf').value); if(vf) d.vf=vf;
+  var sc=parseInt(document.getElementById('f-sc').value); if(sc) d.sc=sc;
+  var dt=document.getElementById('f-dt').value; if(dt) d.dt=dt;
+  applyDash(d);
+  try{localStorage.setItem('rfl_ib',JSON.stringify(d));}catch(e){}
+  alert('Dashboard updated!');
+}
+function applyDash(d) {
+  if(d.wt){var bmi=Math.round(d.wt/(1.79*1.79)*10)/10;document.getElementById('hw-val').textContent=d.wt+' kg';document.getElementById('hbmi-val').textContent=bmi+(bmi<25?' - Normal':bmi<30?' - Slightly over':' - Over');document.getElementById('hcal-val').textContent=Math.round(d.wt*25-500)+' kcal';document.getElementById('hpro').textContent=Math.round(d.wt*1.7)+'g';try{localStorage.setItem('rfl_w',d.wt);}catch(e){}}
+  if(d.smm){var s=d.smm;document.getElementById('hsmm').textContent=s+' kg';document.getElementById('s-bench').textContent=Math.round(s*1.3)+'-'+Math.round(s*1.6)+' kg';document.getElementById('s-lat').textContent=Math.round(s*1.1)+'-'+Math.round(s*1.4)+' kg';document.getElementById('s-curl').textContent=Math.round(s*0.28)+'-'+Math.round(s*0.35)+' kg';document.getElementById('s-leg').textContent=Math.round(s*2.3)+'-'+Math.round(s*3.0)+' kg';document.getElementById('s-pull').textContent=s>35?'4-6 reps':s>32?'2-4 reps':'1-3 reps';}
+  if(d.bf) document.getElementById('hbf').textContent=d.bf+'%';
+  if(d.vf){document.getElementById('hvf').textContent='Level '+d.vf;document.getElementById('hvf').className='sv '+(d.vf<=9?'gc':d.vf<=12?'yc':'rc');}
+  if(d.sc) document.getElementById('hibody-val').textContent=d.sc+'/100'+(d.dt?' - '+d.dt:'');
+  if(d.bfm){var lost=Math.max(0,26.5-d.bfm);document.getElementById('fat-prog').textContent='~'+lost.toFixed(1)+' kg lost';document.getElementById('fat-pbar').style.width=Math.min(100,Math.round(lost/15.9*100))+'%';}
+}
+function saveWeight(){var w=parseFloat(document.getElementById('w-inp').value);if(!w||w<30||w>300){alert('Valid weight daalo');return;}applyDash({wt:w});closeModal('wmodal');}
+
+// WORKOUT DATA — pure ASCII in JS, emojis only via HTML rendering
+var DORD=['mon','tue','wed','thu','fri','sat','sun'];
+var DNAME=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+var DTYPE=['Push','Pull','Cardio','Legs','Arms','Active','Rest'];
+var DCOL=['#ef4444','#22c55e','#3b82f6','#f59e0b','#a855f7','#3b82f6','#71717a'];
+
+// YouTube URLs — working IDs + search fallback for broken ones
+var YTMAP = {
+  bench:   {url:'https://www.youtube.com/watch?v=gRVjAtPip0Y',  name:'Bench Press Correct Form'},
+  incline: {url:'https://www.youtube.com/watch?v=DbFgADa2PL8',  name:'Incline DB Press Form'},
+  fly:     {url:'https://www.youtube.com/watch?v=Iwe6AmxVf7o',  name:'Cable Fly Chest Squeeze'},
+  tpush:   {url:'https://www.youtube.com/watch?v=LLGze3Y3G9s',  name:'Tricep Pushdown Form'},
+  pushup:  {url:'https://www.youtube.com/watch?v=IODxDxX7oi4',  name:'Perfect Pushup Form'},
+  latpd:   {url:'https://www.youtube.com/results?search_query=lat+pulldown+correct+form+back+width', name:'Lat Pulldown Correct Form'},
+  srow:    {url:'https://www.youtube.com/watch?v=GZbfZ033f74',  name:'Seated Cable Row Form'},
+  apull:   {url:'https://www.youtube.com/results?search_query=pull+up+progression+beginners+assisted+negatives', name:'Pull-up Progression Beginners'},
+  curl:    {url:'https://www.youtube.com/watch?v=kwG2ipFRgfo',  name:'Barbell Curl No Swinging'},
+  hcurl:   {url:'https://www.youtube.com/watch?v=TwD-YGVP4Bk',  name:'Hammer Curl Brachialis'},
+  ccurl:   {url:'https://www.youtube.com/watch?v=NFzTWp2qpiE',  name:'Cable Curl Vascularity Pump'},
+  skull:   {url:'https://www.youtube.com/results?search_query=skull+crushers+EZ+bar+tricep+correct+form', name:'Skull Crushers EZ Bar Form'},
+  ohe:     {url:'https://www.youtube.com/watch?v=YbX7Wd8jQ-Q',  name:'Overhead Tricep Extension'},
+  lpress:  {url:'https://www.youtube.com/results?search_query=leg+press+correct+form+high+reps+thigh+toning', name:'Leg Press Correct Form'},
+  lunge:   {url:'https://www.youtube.com/watch?v=L8fvypPrzzs',  name:'Walking Lunges Inner Thigh'},
+  lcurl:   {url:'https://www.youtube.com/results?search_query=leg+curl+machine+hamstring+correct+form', name:'Leg Curl Machine Form'},
+  cycle:   {url:'https://www.youtube.com/results?search_query=zone+2+cycling+fat+loss+visceral+fat+how+to', name:'Zone 2 Cycling Fat Loss'},
+  lraise:  {url:'https://www.youtube.com/results?search_query=lying+leg+raises+lower+abs+correct+form', name:'Lying Leg Raises Lower Abs'}
+};
+
+function ytBtn(key) {
+  var d = YTMAP[key] || {url:'https://www.youtube.com/results?search_query=exercise+form', name:'Exercise Form Tutorial'};
+  var el = document.createElement('a');
+  el.className = 'yt-btn';
+  el.href = d.url;
+  el.target = '_blank';
+  el.innerHTML = '<div class="yt-icon">&#9654;</div><div><div class="yt-name">' + d.name + '</div><div class="yt-sub">YouTube pe correct form video</div></div>';
+  return el;
+}
+
+// Workout data — all string values are plain ASCII safe
+var DAYS = {
+  mon: {
+    name: 'Monday — Chest and Triceps',
+    gmap: [{t:'0:00',p:'Treadmill',i:'&#x1F3C3;',d:'Warmup 10 min'},{t:'10:00',p:'Flat bench',i:'&#x1F3CB;',d:'Bench press'},{t:'22:00',p:'Incline bench',i:'&#x1F4D0;',d:'Incline press'},{t:'32:00',p:'Pec deck',i:'&#x1FAB7;',d:'Chest fly'},{t:'40:00',p:'Cable station',i:'&#x1F517;',d:'Tricep pushdown'},{t:'50:00',p:'Ab mat',i:'&#x1F9D8;',d:'Abs 10 min'}],
+    exs: [
+      {name:'Flat Bench Press',sub:'Chest mass builder — 4 sets',vid:'bench',
+       pos:[{i:'&#x1F932;',l:'Setup',d:'Flat, wide grip, blades pinched DOWN into bench'},{i:'&#x1F4C9;',l:'Lower 3 sec',d:'Bar to nipple line, elbows 45 degrees'},{i:'&#x1F4C8;',l:'Press up',d:'Exhale, almost full arm extension'}],
+       steps:[{n:'1',t:'Shoulder blades pehle karo',d:'Bar pakadne se pehle — blades ko ek saath dabaao aur bench mein neeche dhakelo. Poore set mein hold karo.',tip:'Imagine karo akhrot tod rahe ho blades se'},{n:'2',t:'Lower karo — 3 second mein',d:'Bar jaata hai nipple line ya lower chest pe. Kabhi throat ya upper chest pe nahi. Elbows 45 degree.',tip:'Upper chest ya neck = shoulder injury. Hamesha lower chest.'},{n:'3',t:'Press karo aur exhale karo',d:'Upar saans lo. Neeche jaate roko. Press karte powerful exhale karo.',tip:''}],
+       sets:[{s:'Set 1',w:'40 kg',r:'10 reps',n:'Form pe focus'},{s:'Set 2',w:'45 kg',r:'8 reps',n:''},{s:'Set 3',w:'45 kg',r:'8 reps',n:''},{s:'Set 4 drop',w:'35 kg',r:'12 reps',n:'Failure tak'}]},
+      {name:'Incline Dumbbell Press',sub:'Upper chest — 3 sets',vid:'incline',
+       pos:[{i:'&#x1F4D0;',l:'30-45 deg',d:'Zyada steep mat — shoulder exercise ban jaata hai'},{i:'&#x2B06;&#xFE0F;',l:'Andar press',d:'Dumbbells almost touch top pe'},{i:'&#x2B07;&#xFE0F;',l:'90 deg tak',d:'90 se neeche mat — pec tear ho sakti hai'}],
+       steps:[{n:'1',t:'Bench 30-45 degree sirf',d:'45 se zyada = shoulder exercise. 30 degree ideal.',tip:''},{n:'2',t:'Press karo aur andar laao',d:'Upar press karte dumbbells thoda andar laao — almost touch top pe. 1 second squeeze.',tip:'Yeh inward motion = full upper chest contraction'},{n:'3',t:'90 degree tak neeche — aur nahi',d:'Elbows 90 degree tak. Isse neeche jaana pec tendon overstretch karta hai.',tip:''}],
+       sets:[{s:'Set 1',w:'14 kg each',r:'12 reps',n:''},{s:'Set 2',w:'14 kg each',r:'10 reps',n:''},{s:'Set 3',w:'12 kg each',r:'12 reps',n:'Squeeze focus'}]},
+      {name:'Pec Deck or Cable Fly',sub:'Chest squeeze — 3 sets',vid:'fly',
+       pos:[{i:'&#x1F450;',l:'Arms wide',d:'Slight elbow bend hamesha'},{i:'&#x1F91D;',l:'Centre squeeze',d:'1 full second hard squeeze'},{i:'&#x1F504;',l:'Slow return',d:'Stretch feel karo'}],
+       steps:[{n:'1',t:'Light weight — feel karo uthao mat',d:'Jo weight se chest clearly feel ho woh lo. Shoulders ya arms nahi.',tip:'Shoulders dominate = weight zyada, kam karo'},{n:'2',t:'Elbow bend hamesha',d:'Arms kabhi straight nahi. Ped hug karne wali curve.',tip:''},{n:'3',t:'Peak pe 1 second hard squeeze',d:'Jab haath sabse paas hoon, chest HARD squeeze karo 1 full second.',tip:''}],
+       sets:[{s:'All 3 sets',w:'Light — feel it',r:'15 reps',n:'45 sec rest sirf'}]},
+      {name:'Tricep Cable Pushdown',sub:'Triceps — arm ka 2/3 — 4 sets',vid:'tpush',
+       pos:[{i:'&#x1F64F;',l:'Elbows pinned',d:'90 deg, elbows ribs se lage'},{i:'&#x2B07;&#xFE0F;',l:'Full extend',d:'Sirf forearms — elbows kabhi nahi hilte'},{i:'&#x1F4AA;',l:'Lock + squeeze',d:'Full extension, 1 sec squeeze'}],
+       steps:[{n:'1',t:'Elbows PINNED — ek hi rule',d:'Elbows sides mein pinned rehte hain poore movement mein. Elbows aage gaye = shoulders kaam = zero tricep benefit.',tip:'Tennis balls elbows aur ribs ke beech — gir nahi sakte'},{n:'2',t:'Full extension tak push karo',d:'Arms fully extend hone tak push karo. Lock out. 1 second squeeze.',tip:'Lock out nahi = 30% contraction miss'},{n:'3',t:'2 second mein wapas laao',d:'2 second controlled return. Jerk mat do.',tip:''}],
+       sets:[{s:'Set 1',w:'Light',r:'15 reps',n:''},{s:'Set 2',w:'+5 kg',r:'12 reps',n:''},{s:'Set 3',w:'Same',r:'12 reps',n:''},{s:'Set 4 drop',w:'-5 kg',r:'15 reps',n:'Pump'}]},
+      {name:'Pushups — Form Correction',sub:'Bodyweight — 3 sets clean failure tak',vid:'pushup',
+       pos:[{i:'&#x1F51D;',l:'Top plank',d:'Arms extend, head to heel ek seedhi line'},{i:'&#x1F4CF;',l:'Lower chest',d:'Chest 1 inch floor se, elbows 45 degree peeche'},{i:'&#x1F4AA;',l:'Press up',d:'Full extension, exhale upar jaate waqt'}],
+       steps:[{n:'1',t:'Haath ki position',d:'Shoulders se thoda wide. Fingers aage ya thoda bahar.',tip:''},{n:'2',t:'Body ek rigid plank',d:'Core tight. Glutes tight. Head to heel = straight line. Hips kabhi sag ya uth nahi sakte.',tip:'Hips sag = core weak. Knee pushups karo jab tak core na pakde.'},{n:'3',t:'CHEST floor ke paas — naak nahi',d:'Chest 1 inch tak. Elbows 45 degree peeche. Puri tarah press up.',tip:'Count: 2 sec neeche, pause, 1 sec upar'}],
+       sets:[{s:'Set 1',w:'Bodyweight',r:'Max clean reps',n:'Form break hote ruko'},{s:'Set 2',w:'Bodyweight',r:'Max clean reps',n:'2 min rest'},{s:'Set 3',w:'Bodyweight',r:'Max clean reps',n:''}]}
+    ]
+  },
+  tue: {
+    name: 'Tuesday — Back and Biceps',
+    gmap:[{t:'0:00',p:'Treadmill',i:'&#x1F3C3;',d:'Warmup 10 min'},{t:'10:00',p:'Lat pulldown',i:'&#x2B07;&#xFE0F;',d:'4 sets'},{t:'22:00',p:'Cable row',i:'&#x1F6A3;',d:'3 sets'},{t:'30:00',p:'Pull-up bar',i:'&#x1F51D;',d:'Assisted or negative'},{t:'38:00',p:'EZ bar',i:'&#x1F4AA;',d:'Barbell curl'},{t:'47:00',p:'DB rack',i:'&#x1F528;',d:'Hammer curl'},{t:'53:00',p:'Ab mat',i:'&#x1F9D8;',d:'Abs 10 min'}],
+    exs: [
+      {name:'Lat Pulldown',sub:'Back width V-taper — 4 sets',vid:'latpd',
+       pos:[{i:'&#x1F646;',l:'Arms extend',d:'Wide grip, 15 deg peeche, blades down'},{i:'&#x2B07;&#xFE0F;',l:'Chest tak pull',d:'Elbows DOWN hips ki taraf, bar upper chest pe'},{i:'&#x1F938;',l:'Full stretch',d:'Slowly wapas, arms extend, lat stretch'}],
+       steps:[{n:'1',t:'Setup: 15 degree peeche lean karo',d:'Thigh pad firm. Grip shoulders se thoda wide, overhand. 15 degree peeche lean.',tip:''},{n:'2',t:'Blades DOWN pehle — phir arms',d:'Arms move hone se pehle blades DOWN aur BACK karo. Isse lat activate hoti hai.',tip:'Socho: bar ki taraf chest badhao pull karte waqt'},{n:'3',t:'Upper chest tak pull — KABHI behind head nahi',d:'Bar upper chest pe. Elbows DOWN hips ki taraf. 1 second lat squeeze bottom pe.',tip:'Behind head = neck aur shoulder injury. Kabhi nahi karna.'},{n:'4',t:'Top pe full stretch',d:'Slowly wapas. Arms fully extend. Lat stretch feel karo.',tip:''}],
+       sets:[{s:'Set 1',w:'35 kg',r:'12 reps',n:'Form'},{s:'Set 2',w:'40 kg',r:'10 reps',n:''},{s:'Set 3',w:'45 kg',r:'8 reps',n:''},{s:'Set 4 drop',w:'35 kg',r:'12 reps',n:''}]},
+      {name:'Pull-up Progression',sub:'Zero se 10 reps — week by week',vid:'apull',
+       pos:[{i:'&#x1F9D7;',l:'Dead hang',d:'Arms fully extend, blades neeche'},{i:'&#x1F4C8;',l:'Blades pehle',d:'DOWN pull karo PEHLE, phir arms'},{i:'&#x1F3AF;',l:'Chin clears bar',d:'Control se neeche aao'}],
+       steps:[{n:'Week 1-2',t:'Assisted machine — yahan se shuru',d:'Assistance 25-30 kg. Same movement as lat pulldown. 4 sets of 8 reps.',tip:'Goal: lat feel karo, bicep nahi'},{n:'Week 3-4',t:'Negative pull-ups — 3x tezi se badhta hai',d:'Jump karke chin bar ke UPAR rakho. Phir jitna slowly ho sake 5-8 second mein neeche aao.',tip:'Jitna slow neeche = utna zyada strong ho rahe ho'},{n:'Week 5+',t:'Unassisted pull-ups',d:'Dead hang. Blades depress. Pull. Chin bar cross kare. Control se neeche.',tip:'1 rep per week add karo.'}],
+       sets:[{s:'Week 1-2',w:'Assisted',r:'4 x 8',n:'25-30 kg help'},{s:'Week 3-4',w:'Negative',r:'4 x 5',n:'5-8 sec down'},{s:'Week 5+',w:'Unassisted',r:'4 x max reps',n:''}]},
+      {name:'Barbell Curl',sub:'Bicep peak — 4 sets',vid:'curl',
+       pos:[{i:'&#x1F9BE;',l:'Arms fully down',d:'Elbows side mein, full extension, underhand'},{i:'&#x1F51D;',l:'Shoulder tak curl',d:'Elbows pinned ribs se poore time'},{i:'&#x1F4AA;',l:'1 sec squeeze',d:'Phir 3 second mein slowly neeche'}],
+       steps:[{n:'1',t:'Elbows PINNED — ek hi rule',d:'Elbows PINNED sides mein poore movement mein. Elbows aage gaye = front delts = zero bicep.',tip:'Elbows kamar se bolt ho gaye hain.'},{n:'2',t:'Full range har rep',d:'Arms fully extend bottom pe. Shoulder height tak curl. Top pe 1 second hard squeeze.',tip:'Half reps = half muscle'},{n:'3',t:'3 second mein neeche',d:'3 full second mein slowly neeche laao. Eccentric phase utna hi muscle banata hai.',tip:''}],
+       sets:[{s:'Set 1',w:'20 kg',r:'10 reps',n:''},{s:'Set 2',w:'20 kg',r:'8 reps',n:''},{s:'Set 3',w:'15 kg',r:'12 reps',n:''},{s:'Set 4 pump',w:'12 kg',r:'15 reps',n:'45 sec rest sirf'}]},
+      {name:'Hammer Curl',sub:'Brachialis — bicep peak upar push — 3 sets',vid:'hcurl',
+       pos:[{i:'&#x1F528;',l:'Neutral grip',d:'Thumbs ceiling ki taraf — hamesha'},{i:'&#x2B06;&#xFE0F;',l:'Same curl',d:'Neutral grip poore movement'},{i:'&#x1F3C6;',l:'Result',d:'Brachialis bicep ko upar push'}],
+       steps:[{n:'1',t:'Sirf grip alag hai',d:'Thumbs ceiling ki taraf poore time. Wrist kabhi rotate mat. Brachialis se bicep peak upar uthta hai.',tip:''}],
+       sets:[{s:'All 3 sets',w:'12 kg each',r:'12 reps',n:''}]}
+    ]
+  },
+  wed: {
+    name: 'Wednesday — Cardio and Core',
+    gmap:[{t:'6:00am',p:'Home cycle',i:'&#x1F6B4;',d:'Zone 2 — 40 min fasted'},{t:'6:45am',p:'Home floor',i:'&#x1F9D8;',d:'Core circuit 20 min'},{t:'Evening',p:'Bahar',i:'&#x1F6B6;',d:'30 min brisk walk'}],
+    exs: [
+      {name:'Cycling — Zone 2 Fat Burn',sub:'40 min fasted — visceral aur thigh fat destroyer',vid:'cycle',
+       pos:[{i:'&#x1F6B4;',l:'Easy pace',d:'Poori baat kar sako throughout'},{i:'&#x1F630;',l:'Zone 2',d:'Saans bhaari but gasping nahi'},{i:'&#x23F1;&#xFE0F;',l:'40 min steady',d:'Same pace — sprint bilkul nahi'}],
+       steps:[{n:'1',t:'Zone 2 kya hai',d:'Full sentences bol sako lekin saans clearly bhaari. Sprint nahi, casual nahi. Steady 40 min.',tip:'Zone 2 specifically FAT jalata hai. Visceral fat level 12 yahan sabse fast respond karta hai.'},{n:'2',t:'Fasted = 20% zyada fat burn',d:'Breakfast se PEHLE karo. Overnight glycogen low hai, body first minute se fat jalati hai.',tip:''},{n:'3',t:'Cycling directly thighs target karti hai',d:'Har pedal stroke mein quads, hamstrings, inner thighs sab engage. 40 min = 300-380 kcal mostly thigh aur trunk fat se.',tip:''}],
+       sets:[{s:'Duration',w:'Personal cycle',r:'40 min fasted',n:''}]},
+      {name:'Core Circuit at Home',sub:'20 min — zero equipment',vid:'lraise',
+       pos:[{i:'&#x1F51D;',l:'Crunches',d:'Sirf shoulder blades uthao'},{i:'&#x1F4D0;',l:'Leg raises',d:'90 degree tak, 2 inch hover'},{i:'&#x26F0;&#xFE0F;',l:'Plank',d:'Elbows se heel tak ek line'}],
+       steps:[{n:'1',t:'Crunches',d:'Ghutne mude, pair flat. Shoulder blades uthao. Top pe exhale.',tip:'',sets:'3 x 25 reps'},{n:'2',t:'Lying leg raises — lower abs',d:'Flat lao, pair seedhe. 90 degree tak uthao. SLOWLY neeche — 2 inch pe hover, touch nahi.',tip:'',sets:'3 x 15 reps'},{n:'3',t:'Bicycle crunches',d:'Right elbow left knee pe — alternate. Love handles jalte hain.',tip:'',sets:'3 x 20 each side'},{n:'4',t:'Plank',d:'Elbows shoulders ke neeche. Straight line. Har hafte 5 sec add karo.',tip:'',sets:'3 x 45 sec'}],
+       sets:[]}
+    ]
+  },
+  thu: {
+    name: 'Thursday — Legs and Thigh Fat',
+    gmap:[{t:'0:00',p:'Gym cycle',i:'&#x1F3C3;',d:'Warmup 10 min'},{t:'10:00',p:'Leg press',i:'&#x1F9B5;',d:'High rep — 20+ har set'},{t:'25:00',p:'Open floor',i:'&#x1F6B6;',d:'Walking lunges'},{t:'35:00',p:'Leg curl',i:'&#x1F504;',d:'Hamstrings'},{t:'43:00',p:'Adductor',i:'&#x1F9B5;',d:'Inner thigh'},{t:'50:00',p:'Ab mat',i:'&#x1F9D8;',d:'Abs 10 min'}],
+    exs: [
+      {name:'Leg Press — High Rep',sub:'Thigh toning — 4 sets — 20+ reps har set',vid:'lpress',
+       pos:[{i:'&#x1F9B5;',l:'Shoulder-width',d:'Ghutne 90 deg, peeth flat'},{i:'&#x2B06;&#xFE0F;',l:'Heel se press',d:'Ghutne KABHI lock mat top pe'},{i:'&#x2B07;&#xFE0F;',l:'Full range',d:'Parallel ya neeche tak'}],
+       steps:[{n:'1',t:'High reps = tone — bulk nahi',d:'20+ reps metabolic stress banate hain jo thigh fat jalata hai. Low reps heavy = bulk.',tip:''},{n:'2',t:'Ghutne KABHI lock mat karo',d:'Top pe slight bend rakho hamesha. Heavy weight + lock = serious knee injury.',tip:'Yeh leg press ki sabse dangerous mistake hai'},{n:'3',t:'Full range har rep',d:'Parallel ya neeche tak. Half reps = half results.',tip:''}],
+       sets:[{s:'Set 1',w:'80 kg',r:'20 reps',n:''},{s:'Set 2',w:'80 kg',r:'20 reps',n:''},{s:'Set 3',w:'70 kg',r:'25 reps',n:''},{s:'Set 4 burnout',w:'60 kg',r:'30+ reps',n:'Complete failure tak'}]},
+      {name:'Walking Lunges',sub:'Inner thigh focus — 3 sets',vid:'lunge',
+       pos:[{i:'&#x1F9CD;',l:'Seedha khado',d:'Torso bilkul vertical'},{i:'&#x1F463;',l:'Bada step',d:'Peechla ghutna 1 inch floor se'},{i:'&#x2B06;&#xFE0F;',l:'Heel se push',d:'Front heel se drive — zyada inner thigh'}],
+       steps:[{n:'1',t:'Genuinely bada step lo',d:'Chhota step = ghutna toe ke aage = dard.',tip:''},{n:'2',t:'Torso vertical raho',d:'Aage jhuk rahe ho = step chhota hai.',tip:''},{n:'3',t:'Front HEEL se drive karo',d:'Aage wale pair ki heel se push up karo. Inner thigh zyada engage hoti hai.',tip:''}],
+       sets:[{s:'All 3 sets',w:'No weight — week 3 se 8 kg DB',r:'20 steps each leg',n:''}]},
+      {name:'Leg Curl — Hamstrings',sub:'Thigh ka pichla hissa — 3 sets',vid:'lcurl',
+       pos:[{i:'&#x1F6CC;',l:'Muh neeche',d:'Pads ankles ke upar, hips flat'},{i:'&#x1F9B5;',l:'Glutes tak curl',d:'Top pe 1 sec squeeze'},{i:'&#x2B07;&#xFE0F;',l:'3 sec neeche',d:'Controlled — weight drop nahi'}],
+       steps:[{n:'1',t:'Hips flat rakho',d:'Hips mat uthao heavy ke liye. Uthna = glutes kaam = hamstrings nahi.',tip:''},{n:'2',t:'Curl, squeeze, slowly neeche',d:'Glutes ki taraf curl. 1 sec squeeze. 3 second mein neeche.',tip:''}],
+       sets:[{s:'All 3 sets',w:'Medium',r:'15 reps',n:''}]}
+    ]
+  },
+  fri: {
+    name: 'Friday — Arms Biceps and Triceps',
+    gmap:[{t:'0:00',p:'Gym cycle',i:'&#x1F3C3;',d:'Warmup'},{t:'10:00',p:'Cable low',i:'&#x1F517;',d:'Cable curl — veins'},{t:'20:00',p:'DB rack',i:'&#x1F528;',d:'Hammer curl'},{t:'30:00',p:'Flat bench',i:'&#x1F480;',d:'Skull crushers'},{t:'40:00',p:'Cable high',i:'&#x2B07;&#xFE0F;',d:'Tricep pushdown'},{t:'48:00',p:'Bench floor',i:'&#x1F4AA;',d:'Overhead ext'},{t:'53:00',p:'Ab mat',i:'&#x1F9D8;',d:'Abs'}],
+    exs: [
+      {name:'Cable Curl — Vascularity Focus',sub:'Veins ke liye best — 4 sets',vid:'ccurl',
+       pos:[{i:'&#x1F517;',l:'Low pulley',d:'Peeche khado, cable taut, arms down'},{i:'&#x1F4AA;',l:'Shoulder tak curl',d:'Elbows pinned, full range'},{i:'&#x1FA78;',l:'Hard squeeze',d:'Blood trap = veins dikhti hain'}],
+       steps:[{n:'1',t:'Cable dumbbells se better kyun veins ke liye',d:'Cables CONSTANT tension maintain karte hain poore range mein. Zyada time under tension = zyada pump = veins fast dikhti hain.',tip:''},{n:'2',t:'Short rest = maximum pump',d:'Sirf 45 second rest sets ke beech. Blood muscle mein trap rahta hai = vascular look.',tip:''},{n:'3',t:'Same form rules',d:'Elbows pinned. Full range. Top pe hard squeeze 1 second.',tip:''}],
+       sets:[{s:'Set 1',w:'Medium',r:'15 reps',n:'45 sec rest'},{s:'Set 2',w:'Same',r:'15 reps',n:'45 sec'},{s:'Set 3',w:'Same',r:'15 reps',n:'45 sec'},{s:'Set 4 drop',w:'-20%',r:'20 reps',n:'Failure tak'}]},
+      {name:'Hammer Curl',sub:'Arm thickness — 3 sets',vid:'hcurl',
+       pos:[{i:'&#x1F528;',l:'Neutral grip',d:'Thumbs ceiling ki taraf hamesha'},{i:'&#x2B06;&#xFE0F;',l:'Same curl',d:'Neutral grip maintain'},{i:'&#x1F3C6;',l:'Thickness',d:'Brachialis upar push = sab taraf bade'}],
+       steps:[{n:'1',t:'Sirf grip alag hai',d:'Thumbs ceiling ki taraf. Wrist kabhi rotate mat. Brachialis se bicep peak upar uthta hai.',tip:''}],
+       sets:[{s:'All 3 sets',w:'12-14 kg each',r:'12 reps',n:''}]},
+      {name:'Skull Crushers',sub:'Tricep long head — EZ bar — 3 sets',vid:'skull',
+       pos:[{i:'&#x1F6CC;',l:'Bench pe lao',d:'EZ bar face ke upar, arms ceiling ki taraf'},{i:'&#x1F4C9;',l:'Forehead ki taraf',d:'Sirf forearms — upper arms fixed'},{i:'&#x1F4C8;',l:'Press back up',d:'Full extension, squeeze'}],
+       steps:[{n:'1',t:'Sirf forearms hilte hain',d:'Bar forehead ki taraf neeche laao sirf elbows bend karke. Upper arms ceiling ki taraf hamesha.',tip:'Upper arms tilt = press kar rahe = skull crusher nahi'},{n:'2',t:'Control se karo',d:'Slowly aur full control mein. Yeh exercise specifically injure kar sakti hai.',tip:''}],
+       sets:[{s:'All 3 sets',w:'20-25 kg EZ bar',r:'12 reps',n:''}]},
+      {name:'Overhead Tricep Extension',sub:'Long head — peeche se bade arms — 3 sets',vid:'ohe',
+       pos:[{i:'&#x1F64C;',l:'Arms upar',d:'Dumbbell sar ke upar, elbows aage'},{i:'&#x1F4C9;',l:'Sar ke peeche',d:'Sirf forearms hilte'},{i:'&#x2B06;&#xFE0F;',l:'Full extend',d:'Squeeze at top'}],
+       steps:[{n:'1',t:'Yeh exercise kyun zaroori hai',d:'Tricep ka long head sirf tab fully stretch hota hai jab arm upar ho. Yeh woh hissa hai jo arms ko peeche se bada dikhata hai.',tip:''},{n:'2',t:'Upper arms vertical raho',d:'Elbows aage point karo throughout. Sirf forearms hilte hain.',tip:''}],
+       sets:[{s:'All 3 sets',w:'16-18 kg dumbbell',r:'12 reps',n:''}]}
+    ]
+  },
+  sat: {
+    name: 'Saturday — Active Recovery',
+    gmap:[{t:'6:00am',p:'Bahar',i:'&#x1F6B6;',d:'40 min brisk walk'},{t:'6:45am',p:'Ghar floor',i:'&#x1F9D8;',d:'Abs circuit'},{t:'Evening',p:'Kahin bhi',i:'&#x1F9D8;',d:'Light stretching'}],
+    exs: [{name:'Brisk Walk — 40 min',sub:'Neck fat, circulation, mental reset',vid:'cycle',
+      pos:[{i:'&#x1F6B6;',l:'Brisk pace',d:'Arms swing, casual se clearly tezi'},{i:'&#x1F504;',l:'Neck rolls',d:'Har 5 min: 10 slow circles'},{i:'&#x1F305;',l:'Fasted morning',d:'First minute se fat burn'}],
+      steps:[{n:'1',t:'Brisk matlab saans bhaari ho',d:'Sprint nahi, casual nahi. Saans bhaari but baat kar sako. Arms swing karo.',tip:''},{n:'2',t:'Neck rolls har 5 min',d:'Har 5 min pe 10 slow neck circles — har direction. Blood flow improve, water retention kam.',tip:''}],
+      steps:[{n:'1',t:'Brisk pace',d:'Saans bhaari but baat kar sako. 5-6 km/hr. Arms swing.',tip:''},{n:'2',t:'Neck rolls har 5 min',d:'10 slow circles each direction. Neck fat water retention kam hoti hai.',tip:''}],
+      sets:[{s:'Duration',w:'Bodyweight',r:'40 min',n:''}]}]
+  },
+  sun: {
+    name: 'Sunday — Rest and Grow',
+    gmap:[{t:'Poora din',p:'Aaram',i:'&#x1F634;',d:'Neend, khana, recovery'}],
+    exs:[]
+  }
+};
+
+function initWorkout() {
+  var strip = document.getElementById('dstrip');
+  for (var i=0;i<DORD.length;i++) {
+    (function(day,idx){
+      var el=document.createElement('div');
+      el.className='dp'+(idx===0?' on':'');
+      el.innerHTML='<div class="dn">'+DNAME[idx]+'</div><div class="dt" style="color:'+DCOL[idx]+'">'+DTYPE[idx]+'</div>';
+      el.onclick=function(){document.querySelectorAll('.dp').forEach(function(x){x.classList.remove('on');});el.classList.add('on');renderDay(day);};
+      strip.appendChild(el);
+    })(DORD[i],i);
+  }
+  renderDay('mon');
+}
+
+function renderDay(day) {
+  var data=DAYS[day];
+  document.getElementById('dname').textContent=data.name;
+  var gh='';
+  for(var i=0;i<data.gmap.length;i++) gh+='<div class="gstep"><div class="gt">'+data.gmap[i].t+'</div><div style="font-size:18px">'+data.gmap[i].i+'</div><div class="gn">'+data.gmap[i].p+'</div><div class="gd">'+data.gmap[i].d+'</div></div>';
+  document.getElementById('gmap').innerHTML=gh;
+  var wc=document.getElementById('wcontent');
+  if(!data.exs||!data.exs.length){wc.innerHTML='<div class="card" style="text-align:center;padding:28px"><div style="font-size:40px">&#x1F634;</div><div style="font-size:16px;font-weight:700;margin-top:10px">Rest day</div><div style="font-size:13px;color:var(--t2);margin-top:8px;line-height:1.6">Muscles rest mein badhti hain. 7.5 ghante neend. Protein khao. Meal prep karo.</div></div>';return;}
+  var frag=document.createDocumentFragment();
+  for(var j=0;j<data.exs.length;j++) frag.appendChild(buildEx(data.exs[j],j===0));
+  wc.innerHTML='';
+  wc.appendChild(frag);
+}
+
+function buildEx(ex,isFirst) {
+  var wrap=document.createElement('div');
+  wrap.className='eb';
+
+  // Header
+  var head=document.createElement('div');
+  head.className='ebh';
+  head.innerHTML='<div><div class="ebt">'+ex.name+'</div><div class="ebm">'+ex.sub+'</div></div><div class="eba'+(isFirst?' open':'')+'">&#9660;</div>';
+  head.onclick=function(){toggleEx(head);};
+  wrap.appendChild(head);
+
+  // Body
+  var body=document.createElement('div');
+  body.className='ebb'+(isFirst?' open':'');
+
+  // YouTube button — NO image, always works
+  body.appendChild(ytBtn(ex.vid));
+
+  // Position strip
+  if(ex.pos&&ex.pos.length) {
+    var ps=document.createElement('div');
+    ps.className='posstrip';
+    for(var pi=0;pi<ex.pos.length;pi++) {
+      if(pi>0){var arr=document.createElement('div');arr.className='posarr';arr.innerHTML='&#8594;';ps.appendChild(arr);}
+      var pb=document.createElement('div');
+      pb.className='posbox';
+      pb.innerHTML='<div class="pi">'+ex.pos[pi].i+'</div><div class="pl">'+ex.pos[pi].l+'</div><div class="pd">'+ex.pos[pi].d+'</div>';
+      ps.appendChild(pb);
+    }
+    body.appendChild(ps);
+  }
+
+  // Steps label
+  var slbl=document.createElement('div');
+  slbl.className='slbl';
+  slbl.style.marginTop='4px';
+  slbl.textContent='Step by step';
+  body.appendChild(slbl);
+
+  // Steps
+  for(var si=0;si<ex.steps.length;si++) {
+    var s=ex.steps[si];
+    var sr=document.createElement('div');
+    sr.className='esr';
+    var sn=document.createElement('div');
+    sn.className='esn';
+    sn.textContent=s.n;
+    var sc=document.createElement('div');
+    sc.style.flex='1';
+    if(s.t){var tt=document.createElement('div');tt.className='estt';tt.textContent=s.t;sc.appendChild(tt);}
+    if(s.d){var dd=document.createElement('div');dd.className='esd';dd.textContent=s.d;sc.appendChild(dd);}
+    if(s.tip){var tip=document.createElement('div');tip.className='estip';tip.textContent='Warning: '+s.tip;sc.appendChild(tip);}
+    if(s.sets){var ss2=document.createElement('div');ss2.className='essets';ss2.textContent=s.sets;sc.appendChild(ss2);}
+    sr.appendChild(sn);sr.appendChild(sc);
+    body.appendChild(sr);
+  }
+
+  // Sets table
+  if(ex.sets&&ex.sets.length) {
+    var tbl=document.createElement('div');
+    tbl.className='sett';
+    var th=document.createElement('div');
+    th.className='seth';
+    th.textContent='Sets and weights';
+    tbl.appendChild(th);
+    for(var si2=0;si2<ex.sets.length;si2++) {
+      var st=ex.sets[si2];
+      var row=document.createElement('div');
+      row.className='setr';
+      row.innerHTML='<span>'+st.s+' - '+st.w+'</span><span>'+st.r+(st.n?' - '+st.n:'')+'</span>';
+      tbl.appendChild(row);
+    }
+    body.appendChild(tbl);
+  }
+
+  wrap.appendChild(body);
+  return wrap;
+}
+
+function toggleEx(head) {
+  var body=head.nextElementSibling;
+  var arr=head.querySelector('.eba');
+  body.classList.toggle('open');
+  arr.classList.toggle('open');
+}
+
+// CHECKLIST
+var TASKS=['Subah cycle kiya (20-40 min)','Gym session complete kiya','3L paani piya aaj','Protein 140g hit kiya','7.5 ghante soya','Evening walk kiya','Dahi khaya at least 1 meal mein'];
+var TASK_ICONS=['&#x1F6B4;','&#x1F3CB;','&#x1F4A7;','&#x1F957;','&#x1F634;','&#x1F6B6;','&#x1F95B;'];
+function initChecklist() {
+  var today=new Date().toDateString();
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem('rfl_chk')||'{}');}catch(e){}
+  var el=document.getElementById('checklist');
+  el.innerHTML='';
+  for(var i=0;i<TASKS.length;i++) {
+    var done=saved[today]&&saved[today][i];
+    var row=document.createElement('div');
+    row.className='cli';
+    (function(idx){row.onclick=function(){tickTask(idx);};})(i);
+    var chk=document.createElement('div');
+    chk.className='clc'+(done?' done':'');
+    if(done) chk.innerHTML='<span style="color:#000;font-size:13px;font-weight:700">&#10003;</span>';
+    var lbl=document.createElement('span');
+    lbl.className='clt'+(done?' done':'');
+    lbl.innerHTML=TASK_ICONS[i]+' '+TASKS[i];
+    row.appendChild(chk);row.appendChild(lbl);
+    el.appendChild(row);
+  }
+}
+function tickTask(i) {
+  var today=new Date().toDateString();
+  var saved={};
+  try{saved=JSON.parse(localStorage.getItem('rfl_chk')||'{}');}catch(e){}
+  if(!saved[today]) saved[today]={};
+  saved[today][i]=!saved[today][i];
+  try{localStorage.setItem('rfl_chk',JSON.stringify(saved));}catch(e){}
+  initChecklist();
+}
+
+// AI COACH — uses CORS proxy to bypass file:// restriction
+var SYS='You are FitCoach AI for Rishabh, 20 year old Jain vegetarian male in Ahmedabad India. Latest InBody 30 April 2026: Weight 81.6kg, Height 179cm, SMM 30.6kg decreased from 33.2kg in Nov 2024 meaning 2.6kg muscle loss which is the main problem, Body Fat 26.5kg at 32.5% Over, Visceral Fat Level 12 High, InBody Score 59 out of 100 down from 62, TDEE 2485 kcal. Goals: lose thigh and neck fat, veiny forearms, bigger biceps, chest definition, visible abs. Full gym, personal cycle, walking. Office 9am-5pm, gym 5:30pm, morning cycling fasted. Strict Jain: no root vegetables, no onion, no garlic, no eggplant. Vegetarian. Cannot cook complex meals. 20 pushups inconsistent form. Learning pull-up and lat pulldown. Target: 70.5kg, body fat under 20%, InBody score 80 plus, rebuild SMM to 35kg. ALWAYS respond in natural Hinglish. Give specific weights, reps, Indian Jain food examples. Concise mobile-friendly responses.';
+var chatHistory=[{role:'user',parts:[{text:'Hello'}]},{role:'model',parts:[{text:'Hey Rishabh bhai!\n\nInBody loaded — 81.6 kg, 32.5% fat, SMM 30.6 kg, visceral fat level 12, score 59.\n\nMain concern: Nov 2024 mein muscle 33.2 kg thi, ab 30.6 kg — 2.6 kg muscle loss. Protein fix karna sabse pehla kaam hai.\n\nKuch bhi poocho Hinglish mein!'}]}];
+var chatBusy=false;
+
+function callAPI(payload, onSuccess, onError) {
+  var apiPath='/v1beta/models/gemini-1.5-flash:generateContent?key='+GKEY;
+  var directUrl='https://generativelanguage.googleapis.com'+apiPath;
+  var proxies=[
+    'https://corsproxy.io/?'+encodeURIComponent(directUrl),
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(directUrl),
+    'https://proxy.cors.sh/'+directUrl
+  ];
+  var body=JSON.stringify({system_instruction:{parts:[{text:SYS}]},contents:payload});
+  var idx=-1;
+  function next(err) {
+    idx++;
+    if(idx>=proxies.length){onError(err||'All proxies failed. Internet check karo.');return;}
+    var url=proxies[idx];
+    var xhr=new XMLHttpRequest();
+    xhr.open('POST',url,true);
+    xhr.setRequestHeader('Content-Type','application/json');
+    if(url.indexOf('cors.sh')>-1) xhr.setRequestHeader('x-cors-api-key','temp_'+(Date.now()));
+    xhr.timeout=20000;
+    xhr.onreadystatechange=function(){
+      if(xhr.readyState!==4) return;
+      if(xhr.status===200){
+        try{
+          var txt=xhr.responseText;
+          if(txt.indexOf('"candidates"')<0) throw new Error('Bad response');
+          var d=JSON.parse(txt);
+          if(d.error) throw new Error(d.error.message);
+          onSuccess(d);
+        }catch(e){next('Parse: '+e.message);}
+      } else if(xhr.status===0||xhr.status>=400){
+        next('Proxy '+idx+' failed ('+xhr.status+')');
+      }
+    };
+    xhr.ontimeout=function(){next('Timeout on proxy '+idx);};
+    xhr.send(body);
+  }
+  // Try direct first
+  var xhrD=new XMLHttpRequest();
+  xhrD.open('POST',directUrl,true);
+  xhrD.setRequestHeader('Content-Type','application/json');
+  xhrD.timeout=15000;
+  xhrD.onreadystatechange=function(){
+    if(xhrD.readyState!==4) return;
+    if(xhrD.status===200){
+      try{
+        var d=JSON.parse(xhrD.responseText);
+        if(d.error) throw new Error(d.error.message);
+        onSuccess(d);
+      }catch(e){next('Direct parse: '+e.message);}
+    } else {
+      next('Direct failed ('+xhrD.status+')');
+    }
+  };
+  xhrD.ontimeout=function(){next('Direct timeout');};
+  xhrD.send(body);
+}
+
+function sendMsg() {
+  var inp=document.getElementById('ci');
+  var txt=inp.value.trim();
+  if(!txt||chatBusy) return;
+  inp.value='';
+  addMsg(txt,'mme');
+  chatHistory.push({role:'user',parts:[{text:txt}]});
+  chatBusy=true;
+  var ms=document.getElementById('cms');
+  var t=document.createElement('div');
+  t.className='mai';
+  t.innerHTML='<div class="typ"><div class="dt"></div><div class="dt"></div><div class="dt"></div></div>';
+  ms.appendChild(t);ms.scrollTop=ms.scrollHeight;
+  callAPI(chatHistory,
+    function(d){t.remove();var reply=d.candidates[0].content.parts[0].text;chatHistory.push({role:'model',parts:[{text:reply}]});addMsg(reply,'mai');chatBusy=false;},
+    function(err){t.remove();addMsg('Error: '+err,'mai');chatBusy=false;}
+  );
+}
+function addMsg(text,cls) {
+  var ms=document.getElementById('cms');
+  var d=document.createElement('div');
+  d.className=cls;
+  d.innerHTML=text.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  ms.appendChild(d);ms.scrollTop=ms.scrollHeight;
+}
+function qa(el){document.getElementById('ci').value=el.textContent;goTo('coach');sendMsg();}
+
+function loadSaved(){try{var ib=localStorage.getItem('rfl_ib');if(ib) applyDash(JSON.parse(ib));var w=localStorage.getItem('rfl_w');if(w) applyDash({wt:parseFloat(w)});}catch(e){}}
+
+initWorkout();
+initChecklist();
+loadSaved();
+initSteps();
+</script>
+</body>
+</html>
